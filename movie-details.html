@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details</title>
+  <style>
+    :root {
+      --color-bg: #f9fafb;
+      --color-text: #1f2937;
+      --color-primary: #2563eb;
+      --color-accent: #fbbf24;
+      --color-card-bg: #fff;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(0,0,0,0.08);
+      --spacing: 1.2rem;
+    }
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', 'Roboto', sans-serif;
+      margin: 0;
+      padding: var(--spacing);
+      min-height: 100vh;
+    }
+    nav {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0.7rem 1rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #2563eb11;
+      font-family: 'Inter', 'Roboto', sans-serif;
+    }
+    nav a {
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      padding: 0.3rem 1rem;
+      border-radius: 8px;
+      transition: background 0.18s;
+    }
+    nav a:hover {
+      background: #f3f4f6;
+    }
+    .details-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      background: var(--color-card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      align-items: flex-start;
+    }
+    .poster {
+      flex: 0 0 280px;
+      max-width: 320px;
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 8px #2563eb11;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .poster img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+    }
+    .info {
+      flex: 1 1 300px;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      justify-content: flex-start;
+    }
+    .title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 0.2rem;
+    }
+    .aka, .meta, .plot, .ratings, .awards {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    .meta strong {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+    .plot {
+      margin: 1rem 0;
+      font-size: 1.08rem;
+      color: #374151;
+    }
+    .ratings {
+      margin: 0.5rem 0;
+    }
+    .awards {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+    @media (max-width: 800px) {
+      .details-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 1.2rem;
+      }
+      .poster {
+        margin-bottom: 1.2rem;
+        max-width: 90vw;
+      }
+      .info {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html">← Home</a>
+  </nav>
+  <div class="details-container" id="details-container">
+->
+  </div>
+  <script>
+
+    const movie = JSON.parse(localStorage.getItem('selectedMovie'));
+    if (movie) {
+      document.getElementById('details-container').innerHTML = `
+        <div class="poster">
+          <img src="${movie['#IMG_POSTER'] || ''}" alt="${movie['#TITLE'] || 'Poster'}" width="240" height="360" loading="lazy">
+        </div>
+        <div class="info">
+          <div class="title">${movie['#TITLE'] || ''}</div>
+          <div class="meta"><strong>Year:</strong> ${movie['#YEAR'] || ''}</div>
+          <div class="meta"><strong>IMDB ID:</strong> ${movie['#IMDB_ID'] || ''}</div>
+          <div class="meta"><strong>Rank:</strong> ${movie['#RANK'] || ''}</div>
+          <div class="meta"><strong>Actors:</strong> ${movie['#ACTORS'] || ''}</div>
+          <div class="meta"><strong>AKA:</strong> ${movie['#AKA'] || ''}</div>
+          <div class="meta"><strong>IMDB URL:</strong> <a href="${movie['#IMDB_URL'] || '#'}" target="_blank">IMDB Page</a></div>
+          <div class="meta"><strong>IMDB Mirror:</strong> <a href="${movie['#IMDB_IV'] || '#'}" target="_blank">IMDB Mirror</a></div>
+          <div class="meta"><strong>Photo Size:</strong> ${movie['photo_width'] || ''} x ${movie['photo_height'] || ''}</div>
+          ${movie.Plot ? `<div class="plot"><strong>Plot:</strong> ${movie.Plot}</div>` : ''}
+          ${movie.Genre ? `<div class="meta"><strong>Genre:</strong> ${movie.Genre}</div>` : ''}
+          ${movie.Director ? `<div class="meta"><strong>Director:</strong> ${movie.Director}</div>` : ''}
+          ${movie.Writer ? `<div class="meta"><strong>Writer:</strong> ${movie.Writer}</div>` : ''}
+          ${movie.Language ? `<div class="meta"><strong>Language:</strong> ${movie.Language}</div>` : ''}
+          ${movie.Country ? `<div class="meta"><strong>Country:</strong> ${movie.Country}</div>` : ''}
+          ${movie.Awards ? `<div class="awards"><strong>Awards:</strong> ${movie.Awards}</div>` : ''}
+          ${movie.imdbRating ? `<div class="ratings"><strong>IMDB Rating:</strong> ${movie.imdbRating}</div>` : ''}
+          ${movie.imdbVotes ? `<div class="ratings"><strong>IMDB Votes:</strong> ${movie.imdbVotes}</div>` : ''}
+          ${movie.Metascore ? `<div class="meta"><strong>Metascore:</strong> ${movie.Metascore}</div>` : ''}
+          ${movie.BoxOffice ? `<div class="meta"><strong>BoxOffice:</strong> ${movie.BoxOffice}</div>` : ''}
+          ${movie.Production ? `<div class="meta"><strong>Production:</strong> ${movie.Production}</div>` : ''}
+          ${movie.Website && movie.Website !== "N/A" ? `<div class="meta"><strong>Website:</strong> <a href="${movie.Website}" target="_blank">${movie.Website}</a></div>` : ''}
+        </div>
+      `;
+    } else  {
+      document.getElementById('details-container').innerHTML = `<div style="padding:2rem;">No movie data found. Please go back and select a movie.</div>`;
+    }
+  </script>
+</body>
+</html>

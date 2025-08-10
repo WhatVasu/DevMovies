@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Search</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+</head>
+<body>
+  <!-- Logo -->
+  <header id="logo-bar" role="banner">
+    <span id="logo-text">Dev <span style="color:var(--color-primary)">Movies</span></span>
+  </header>
+  <main>
+    <section id="search-section" aria-label="Movie Search">
+      <input id="search-input" type="text" placeholder="Enter movie to search" aria-label="Search for a movie">
+      <button id="search-button" type="button">Search</button>
+    </section>
+    <section aria-label="Movie Results">
+      <ul id="movie-list"></ul>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

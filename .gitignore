@@ -1,0 +1,10 @@
+# Ignore OS/IDE files
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo
